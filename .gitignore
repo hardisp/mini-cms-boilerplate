@@ -1,2 +1,7 @@
 .env
 db_data/
+.env
+db_data/
+.DS_STORE
+*.log
+node_modules

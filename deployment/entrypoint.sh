@@ -1,13 +1,11 @@
 #!/bin/sh
-
 set -e
 
-# Run migrations if DB is reachable
-if php artisan migrate --force; then
-  echo "✅ Migrations completed"
-else
-  echo "⚠️ Migrations skipped (database not ready)"
+# If storage or cache dirs are missing, create them
+if [ ! -d /var/www/html/storage ]; then
+  mkdir -p /var/www/html/storage /var/www/html/bootstrap/cache
+  chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 fi
 
-# Start PHP-FPM and Nginx via Supervisor
+# Start Supervisor (manages PHP-FPM and Nginx)
 exec /usr/bin/supervisord -c /etc/supervisor.conf
