@@ -51,6 +51,16 @@ git clone https://github.com/yourname/mini-cms.git
 cd mini-cms
 ```
 
+## DB Setup
+
+Copy `init-db.example.sql → init-db.sql for local development.`
+
+```sh
+cp deployment/init-db.example.sql deployment init-db.sql
+```
+
+Make sure any user bd credential are same with the env on `./app` folder
+
 ### 2️⃣ Build Docker images
 
 ```bash

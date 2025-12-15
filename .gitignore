@@ -5,3 +5,4 @@ db_data/
 .DS_STORE
 *.log
 node_modules
+init-db.sql

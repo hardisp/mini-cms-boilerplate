@@ -1,5 +1,5 @@
-
 name: mini-cms
+
 services:
   app:
     build:
@@ -19,14 +19,17 @@ services:
   db:
     image: mysql:8.0
     container_name: mini-cms-db
-    restart: always
+    restart: no
     environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: cms
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-cms}
+      MYSQL_USER: ${MYSQL_USER:-cms}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-password}
     ports:
       - "3306:3306"
     volumes:
       - db_data:/var/lib/mysql
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
 
   redis:
     image: redis:alpine
